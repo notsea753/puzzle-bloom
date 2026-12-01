@@ -1,43 +1,489 @@
 <!DOCTYPE html>
-
 <html lang="tr">
-
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d12">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style"
+    content="black-translucent">
 
-<meta charset="UTF-8">
+  <title>BLOOM — World Atlas</title>
 
-<meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
 
-<title>Puzzle Bloom</title>
+<body>
 
-<style>
+  <!-- ANIMATED SPLASH -->
 
-*{box-sizing:border-box}
+  <div id="splash" class="splash">
+    <div class="bloom-logo">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
 
-body{
+    <h1 class="brand-name">BLOOM</h1>
+    <p class="brand-subtitle">WORLD ATLAS</p>
 
- margin:0;
+    <p class="editorial" style="margin-top:32px">
+      Bir dünya. Binlerce hikâye.
+    </p>
+  </div>
 
- min-height:100dvh;
+  <main id="app">
 
- background:radial-gradient(ellipse at top,#594278,#20152f 60%,#110d19);
+    <!-- HOME -->
 
- color:#fff;
+    <section id="home" class="screen">
 
- font-family:system-ui,sans-serif;
+      <header class="topbar">
+        <span class="eyebrow">
+          THE ART OF PIECES
+        </span>
 
- display:flex;
+        <button class="icon-button"
+          data-screen="settings"
+          aria-label="Ayarlar">
+          <svg width="22" height="22"
+            viewBox="0 0 24 24"
+            fill="none" stroke="currentColor"
+            stroke-width="1.5">
+            <path d="M4 7h16M4 17h16"/>
+            <circle cx="9" cy="7" r="3"
+              fill="#121b23"/>
+            <circle cx="15" cy="17" r="3"
+              fill="#121b23"/>
+          </svg>
+        </button>
+      </header>
 
- justify-content:center;
+      <div class="brand">
+        <h1 class="brand-name">BLOOM</h1>
+        <p class="brand-subtitle">
+          WORLD ATLAS
+        </p>
+      </div>
 
-}
+      <div class="hero">
+        <img id="home-cover"
+          alt="BLOOM fotoğraf koleksiyonu"
+          hidden>
 
-main{
+        <div class="hero-content">
+          <span class="eyebrow">
+            DESTINATION 001 / TÜRKİYE
+          </span>
 
- width:100%;
+          <h2>Keşfe çık.</h2>
 
- max-width:520px;
+          <p class="editorial">
+            Her parça, yeni bir hikâye.
+          </p>
+        </div>
+      </div>
 
- padding:24px 14px;
+      <button id="start-journey"
+        class="primary-button"
+        style="margin-top:18px">
 
- text-align:center;
+        <div>
+          <small>01 / YOLCULUK</small>
+          <h2>İlk adım</h2>
+          <small>Hikâyeni başlat</small>
+        </div>
+
+        <span style="font-size:30px">↗</span>
+      </button>
+
+      <div class="menu-grid">
+
+        <button class="glass menu-card"
+          data-screen="atlas">
+          <span class="eyebrow">
+            02 / DISCOVER
+          </span>
+          <h3>Atlas</h3>
+          <p class="muted">
+            Dünyaları keşfet
+          </p>
+        </button>
+
+        <button class="glass menu-card"
+          data-screen="archive">
+          <span class="eyebrow">
+            03 / MEMORIES
+          </span>
+          <h3>Arşiv</h3>
+          <p class="muted">
+            Biriktirdiğin anlar
+          </p>
+        </button>
+
+      </div>
+
+      <p class="eyebrow"
+        style="text-align:center;margin:32px 0">
+        FIND YOUR FLOW
+      </p>
+
+    </section>
+
+    <!-- WORLD ATLAS -->
+
+    <section id="atlas" class="screen" hidden>
+
+      <header class="topbar">
+        <button class="icon-button"
+          data-screen="home"
+          aria-label="Geri">←</button>
+
+        <span class="eyebrow">
+          BLOOM / WORLD ATLAS
+        </span>
+      </header>
+
+      <span class="eyebrow">
+        THE WORLD IN PIECES
+      </span>
+
+      <h1 class="section-title">Atlas</h1>
+
+      <p class="editorial">
+        Sınırların ötesinde.
+      </p>
+
+      <p class="muted">
+        Bir dünya. Binlerce hikâye.
+      </p>
+
+      <div id="country-grid"
+        class="country-grid"
+        style="margin-top:24px">
+      </div>
+
+    </section>
+
+    <!-- COUNTRY COLLECTION -->
+
+    <section id="country" class="screen" hidden>
+
+      <header class="topbar">
+        <button class="icon-button"
+          data-screen="atlas"
+          aria-label="Geri">←</button>
+
+        <span class="eyebrow">
+          BLOOM / DESTINATIONS
+        </span>
+      </header>
+
+      <span id="country-number"
+        class="eyebrow"></span>
+
+      <h1 id="country-name"
+        class="section-title"></h1>
+
+      <p id="country-description"
+        class="editorial"></p>
+
+      <div id="theme-filters"
+        style="display:flex;flex-wrap:wrap;
+        gap:8px;margin:24px 0">
+
+        <button class="theme-tag"
+          data-theme="all">
+          Tümü
+        </button>
+
+        <button class="theme-tag daylight"
+          data-theme="day">
+          ☀ Daylight
+        </button>
+
+        <button class="theme-tag after-dark"
+          data-theme="night">
+          ☾ After Dark
+        </button>
+
+        <button class="theme-tag"
+          data-theme="golden">
+          Golden Hour
+        </button>
+
+      </div>
+
+      <div id="photo-grid"
+        class="collection-grid"></div>
+
+    </section>
+
+    <!-- EXPERIENCE SELECTOR -->
+
+    <section id="experience"
+      class="screen" hidden>
+
+      <header class="topbar">
+        <button class="icon-button"
+          data-screen="country"
+          aria-label="Geri">←</button>
+
+        <span class="eyebrow">
+          BLOOM / EXPERIENCE
+        </span>
+      </header>
+
+      <img id="selected-photo"
+        alt="Seçilen fotoğraf"
+        style="border-radius:24px;
+        aspect-ratio:16/10" hidden>
+
+      <h1 id="photo-title"
+        class="section-title"></h1>
+
+      <p id="photo-location"
+        class="muted"></p>
+
+      <h2 style="margin-top:28px">
+        Deneyimini şekillendir.
+      </h2>
+
+      <p class="muted">
+        Her detayın tadını kendi ritminde çıkar.
+      </p>
+
+      <div class="difficulty-grid">
+
+        <button class="difficulty-card"
+          data-size="3">
+          <strong>9</strong>
+          <small>Akış</small>
+        </button>
+
+        <button class="difficulty-card"
+          data-size="4">
+          <strong>16</strong>
+          <small>Denge</small>
+        </button>
+
+        <button class="difficulty-card selected"
+          data-size="5">
+          <strong>25</strong>
+          <small>Odak</small>
+        </button>
+
+        <button class="difficulty-card"
+          data-size="6">
+          <strong>36</strong>
+          <small>Derinlik</small>
+        </button>
+
+        <button class="difficulty-card"
+          data-size="8">
+          <strong>64</strong>
+          <small>Ustalık</small>
+        </button>
+
+        <button class="difficulty-card"
+          data-size="10">
+          <strong>100</strong>
+          <small>Zirve</small>
+        </button>
+
+      </div>
+
+      <button id="begin-puzzle"
+        class="primary-button">
+
+        <div>
+          <h2>Keşfe başla</h2>
+          <small id="piece-count">
+            25 parça · Sınırsız süre
+          </small>
+        </div>
+
+        <span style="font-size:30px">↗</span>
+
+      </button>
+
+    </section>
+
+    <!-- PUZZLE EXPERIENCE -->
+
+    <section id="game" class="screen" hidden>
+
+      <header class="topbar">
+        <button class="icon-button"
+          data-screen="experience"
+          aria-label="Geri">←</button>
+
+        <span class="eyebrow">
+          BLOOM / IN FLOW
+        </span>
+      </header>
+
+      <h2 id="game-title"
+        class="section-title"></h2>
+
+      <p id="game-location"
+        class="muted"></p>
+
+      <div id="puzzle-board"
+        class="puzzle-board"
+        style="margin-top:24px"></div>
+
+      <p class="editorial"
+        style="text-align:center;margin:24px 0">
+        Kendi ritminde.
+      </p>
+
+    </section>
+
+    <!-- COMPLETION -->
+
+    <section id="complete"
+      class="screen" hidden>
+
+      <div class="brand">
+        <span class="eyebrow">
+          A MOMENT CAPTURED
+        </span>
+
+        <h1 class="section-title">
+          Bir anı tamamlandı.
+        </h1>
+      </div>
+
+      <img id="completed-photo"
+        alt="Tamamlanan fotoğraf"
+        style="border-radius:24px" hidden>
+
+      <h2 id="completed-title"
+        class="section-title"></h2>
+
+      <p id="completed-description"
+        class="muted"></p>
+
+      <button id="next-discovery"
+        class="primary-button"
+        style="margin-top:24px">
+        Yeni keşif
+        <span>↗</span>
+      </button>
+
+      <button class="glass menu-card"
+        data-screen="archive"
+        style="width:100%;margin-top:12px">
+        Arşivimi keşfet
+      </button>
+
+    </section>
+
+    <!-- PERSONAL ARCHIVE -->
+
+    <section id="archive"
+      class="screen" hidden>
+
+      <header class="topbar">
+        <button class="icon-button"
+          data-screen="home"
+          aria-label="Geri">←</button>
+
+        <span class="eyebrow">
+          BLOOM / MEMORIES
+        </span>
+      </header>
+
+      <h1 class="section-title">Arşiv</h1>
+
+      <p class="editorial">
+        Biriktirdiğin anlar.
+      </p>
+
+      <p id="archive-empty"
+        class="muted"
+        style="margin-top:24px">
+        Tamamladığın fotoğraflar
+        burada hayat bulacak.
+      </p>
+
+      <div id="archive-grid"
+        class="collection-grid"
+        style="margin-top:24px"></div>
+
+    </section>
+
+    <!-- SETTINGS -->
+
+    <section id="settings"
+      class="screen" hidden>
+
+      <header class="topbar">
+        <button class="icon-button"
+          data-screen="home"
+          aria-label="Geri">←</button>
+
+        <span class="eyebrow">
+          BLOOM / PREFERENCES
+        </span>
+      </header>
+
+      <h1 class="section-title">Ayarlar</h1>
+
+      <div class="glass"
+        style="padding:24px;margin-top:24px">
+
+        <h3>Ses deneyimi</h3>
+
+        <label class="muted">
+          <input id="sound-toggle"
+            type="checkbox" checked>
+          Yumuşak oyun sesleri
+        </label>
+
+        <hr style="border:0;
+          border-top:1px solid var(--border);
+          margin:24px 0">
+
+        <h3>Dokunsal geri bildirim</h3>
+
+        <label class="muted">
+          <input id="haptic-toggle"
+            type="checkbox" checked>
+          Desteklenen cihazlarda titreşim
+        </label>
+
+      </div>
+
+      <div class="brand">
+        <h2>BLOOM</h2>
+        <p class="brand-subtitle">
+          WORLD ATLAS
+        </p>
+        <p class="muted"
+          style="margin-top:16px">
+          Version 1.0 — Development
+        </p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        document.getElementById('splash')
+          .classList.add('is-hidden');
+      }, 1800);
+    });
+  </script>
+
+  <script src="puzzle.js" defer></script>
+  <script src="app.js" defer></script>
+
+</body>
+</html>
