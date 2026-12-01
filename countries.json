@@ -1,1 +1,125 @@
-
+{
+  "version": 1,
+  "countries": [
+    {
+      "id": "turkiye",
+      "name": "Türkiye",
+      "nameEn": "Türkiye",
+      "code": "TR",
+      "continent": "Europe & Asia",
+      "collection": "Timeless Beauty",
+      "description": "İki kıta, binlerce hikâye. Türkiye'nin eşsiz güzelliklerini parça parça keşfet.",
+      "cover": "assets/turkiye/cover.jpg",
+      "photos": [
+        {
+          "id": "tr-001",
+          "title": "Boğazın Işıkları",
+          "location": "İstanbul, Türkiye",
+          "theme": "night",
+          "image": "assets/turkiye/istanbul-night.jpg",
+          "thumbnail": "assets/turkiye/istanbul-night-thumb.jpg",
+          "description": "İki kıtanın arasında ışıklarla süslenen büyüleyici bir gece."
+        },
+        {
+          "id": "tr-002",
+          "title": "Gökyüzüne Yolculuk",
+          "location": "Kapadokya, Nevşehir",
+          "theme": "golden",
+          "image": "assets/turkiye/cappadocia-sunrise.jpg",
+          "thumbnail": "assets/turkiye/cappadocia-sunrise-thumb.jpg",
+          "description": "Gün doğumunda gökyüzünü renklendiren balonlar."
+        },
+        {
+          "id": "tr-003",
+          "title": "Beyaz Cennet",
+          "location": "Pamukkale, Denizli",
+          "theme": "day",
+          "image": "assets/turkiye/pamukkale-day.jpg",
+          "thumbnail": "assets/turkiye/pamukkale-day-thumb.jpg",
+          "description": "Doğanın beyaz travertenlerle şekillendirdiği eşsiz manzara."
+        },
+        {
+          "id": "tr-004",
+          "title": "Bulutların Üzerinde",
+          "location": "Ayder, Rize",
+          "theme": "day",
+          "image": "assets/turkiye/rize-day.jpg",
+          "thumbnail": "assets/turkiye/rize-day-thumb.jpg",
+          "description": "Karadeniz'in sislerle örtülü yemyeşil yaylaları."
+        },
+        {
+          "id": "tr-005",
+          "title": "Yıldızların Krallığı",
+          "location": "Nemrut Dağı, Adıyaman",
+          "theme": "night",
+          "image": "assets/turkiye/nemrut-night.jpg",
+          "thumbnail": "assets/turkiye/nemrut-night-thumb.jpg",
+          "description": "Antik heykellerin altında uzanan zamansız bir gece."
+        },
+        {
+          "id": "tr-006",
+          "title": "Turkuaz Rüya",
+          "location": "Ölüdeniz, Fethiye",
+          "theme": "day",
+          "image": "assets/turkiye/oludeniz-day.jpg",
+          "thumbnail": "assets/turkiye/oludeniz-day-thumb.jpg",
+          "description": "Akdeniz'in berrak sularında mavinin binbir tonu."
+        },
+        {
+          "id": "tr-007",
+          "title": "Altın Ufuk",
+          "location": "Kız Kulesi, İstanbul",
+          "theme": "golden",
+          "image": "assets/turkiye/istanbul-sunset.jpg",
+          "thumbnail": "assets/turkiye/istanbul-sunset-thumb.jpg",
+          "description": "İstanbul'un tarihi silüetinde günün son ışıkları."
+        },
+        {
+          "id": "tr-008",
+          "title": "Sessiz Gece",
+          "location": "Kapadokya, Nevşehir",
+          "theme": "night",
+          "image": "assets/turkiye/cappadocia-night.jpg",
+          "thumbnail": "assets/turkiye/cappadocia-night-thumb.jpg",
+          "description": "Yıldızların altında masalsı peri bacaları."
+        },
+        {
+          "id": "tr-009",
+          "title": "Doğanın Aynası",
+          "location": "Uzungöl, Trabzon",
+          "theme": "day",
+          "image": "assets/turkiye/uzungol-day.jpg",
+          "thumbnail": "assets/turkiye/uzungol-day-thumb.jpg",
+          "description": "Dağların ve ormanların göl sularındaki yansıması."
+        },
+        {
+          "id": "tr-010",
+          "title": "Antik Zamanlar",
+          "location": "Efes, İzmir",
+          "theme": "day",
+          "image": "assets/turkiye/ephesus-day.jpg",
+          "thumbnail": "assets/turkiye/ephesus-day-thumb.jpg",
+          "description": "Binlerce yıllık tarihin günümüze ulaşan izleri."
+        },
+        {
+          "id": "tr-011",
+          "title": "Gecenin Mavisi",
+          "location": "Kaleiçi, Antalya",
+          "theme": "night",
+          "image": "assets/turkiye/antalya-night.jpg",
+          "thumbnail": "assets/turkiye/antalya-night-thumb.jpg",
+          "description": "Akdeniz kıyısında tarihi limanın gece ışıkları."
+        },
+        {
+          "id": "tr-012",
+          "title": "Sonsuz Beyazlık",
+          "location": "Tuz Gölü, Türkiye",
+          "theme": "golden",
+          "image": "assets/turkiye/salt-lake-sunset.jpg",
+          "thumbnail": "assets/turkiye/salt-lake-sunset-thumb.jpg",
+          "description": "Gökyüzü ile yeryüzünün birleştiği büyüleyici ufuk."
+        }
+      ]
+    }
+  ]
+}
