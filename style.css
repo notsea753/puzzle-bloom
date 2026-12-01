@@ -1,1 +1,564 @@
+/* BLOOM — WORLD ATLAS
+   Cinematic Dark & Liquid Glass
+   Design System v1.0
+*/
 
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+
+:root {
+  color-scheme: dark;
+  --bg: #080d12;
+  --surface: #121b23;
+  --mint: #bce4d7;
+  --accent: #83c9bc;
+  --text: #f4f7fa;
+  --muted: #91a4ad;
+  --border: rgba(255,255,255,.12);
+  --glass: rgba(255,255,255,.06);
+  --radius: 24px;
+  --font: 'Manrope', sans-serif;
+  --display: 'Space Grotesk', sans-serif;
+  --editorial: 'Cormorant Garamond', serif;
+  --ease: cubic-bezier(.22,1,.36,1);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse at 80% 0%,
+    #1c3538 0%, transparent 50%),
+    radial-gradient(ellipse at 0% 90%,
+    #17232e 0%, transparent 55%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  touch-action: manipulation;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 4px;
+}
+
+img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  font-family: var(--display);
+  font-weight: 400;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#app {
+  width: 100%;
+  max-width: 600px;
+  min-height: 100dvh;
+  margin: auto;
+  position: relative;
+}
+
+.screen {
+  min-height: 100dvh;
+  padding: 24px;
+  padding-top: max(24px,
+    env(safe-area-inset-top));
+  padding-bottom: max(28px,
+    env(safe-area-inset-bottom));
+  animation: screenIn .65s var(--ease);
+}
+
+/* CINEMATIC BACKGROUND */
+
+.cinematic-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-size: cover;
+  background-position: center;
+}
+
+.cinematic-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8,13,18,.45),
+    rgba(8,13,18,.75) 55%,
+    #080d12 100%
+  );
+}
+
+/* BLOOM BRAND */
+
+.brand {
+  text-align: center;
+  padding: 28px 0;
+}
+
+.brand-name {
+  font-family: var(--display);
+  font-size: clamp(38px,12vw,64px);
+  font-weight: 300;
+  letter-spacing: .22em;
+  text-indent: .22em;
+}
+
+.brand-subtitle {
+  font-size: 10px;
+  letter-spacing: .42em;
+  color: var(--accent);
+  margin-top: 8px;
+}
+
+.eyebrow {
+  font-family: var(--display);
+  font-size: 10px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.editorial {
+  font-family: var(--editorial);
+  font-size: 26px;
+  font-style: italic;
+  color: var(--mint);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* SPLASH SCREEN */
+
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    ellipse at center,
+    #1b3335,
+    #080d12 70%
+  );
+  transition: opacity .8s var(--ease),
+    visibility .8s;
+}
+
+.splash.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.bloom-logo {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 7px;
+  margin-bottom: 30px;
+  transform: rotate(45deg);
+  animation: logoBloom 1.8s var(--ease);
+}
+
+.bloom-logo span {
+  border: 1.5px solid var(--mint);
+  border-radius: 10px;
+  background: rgba(188,228,215,.05);
+  box-shadow: 0 0 18px
+    rgba(131,201,188,.15);
+}
+
+/* LIQUID GLASS */
+
+.glass {
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.10),
+    rgba(255,255,255,.025)
+  );
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.08),
+    0 12px 35px rgba(0,0,0,.18);
+}
+
+.icon-button {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--glass);
+  border: 1px solid var(--border);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+/* MAIN MENU */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  min-height: 300px;
+  aspect-ratio: 4 / 5;
+  background: var(--surface);
+}
+
+.hero img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    transparent 25%,
+    rgba(0,0,0,.15) 50%,
+    rgba(0,0,0,.85)
+  );
+}
+
+.hero-content {
+  position: absolute;
+  z-index: 1;
+  bottom: 24px;
+  left: 24px;
+  right: 24px;
+}
+
+.hero-content h2 {
+  font-size: 32px;
+  margin: 8px 0;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.menu-card {
+  min-height: 130px;
+  padding: 20px;
+  text-align: left;
+  transition: transform .25s var(--ease),
+    border-color .25s;
+}
+
+.menu-card h3 {
+  font-size: 23px;
+  margin: 18px 0 5px;
+}
+
+.menu-card:active,
+.primary-button:active,
+.icon-button:active {
+  transform: scale(.97);
+}
+
+.primary-button {
+  width: 100%;
+  min-height: 76px;
+  padding: 20px 24px;
+  border-radius: 22px;
+  background: linear-gradient(
+    120deg,#d2f1e7,#83b8ac
+  );
+  color: #102c29;
+  text-align: left;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 8px 32px
+    rgba(131,201,188,.12);
+  transition: transform .25s var(--ease);
+}
+
+.section-title {
+  font-size: 32px;
+  margin: 12px 0;
+}
+
+/* WORLD ATLAS */
+
+.country-grid,
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 16px;
+}
+
+.country-card,
+.photo-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0;
+  text-align: left;
+}
+
+.country-card img,
+.photo-card img {
+  aspect-ratio: 3 / 4;
+  transition: transform .6s var(--ease);
+}
+
+.country-card:active img,
+.photo-card:active img {
+  transform: scale(1.04);
+}
+
+.card-info {
+  padding: 16px;
+}
+
+.card-info h3 {
+  font-size: 20px;
+  margin-top: 6px;
+}
+
+.theme-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 30px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--mint);
+}
+
+.daylight {
+  color: #e6cf97;
+}
+
+.after-dark {
+  color: #a4bfe1;
+}
+
+/* DIFFICULTY SELECTOR */
+
+.difficulty-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.difficulty-card {
+  padding: 18px 8px;
+  min-height: 112px;
+  border: 1px solid var(--border);
+  background: var(--glass);
+  border-radius: 18px;
+  text-align: center;
+  transition: all .25s var(--ease);
+}
+
+.difficulty-card strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 400;
+  margin: 8px 0;
+}
+
+.difficulty-card small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.difficulty-card.selected {
+  background: rgba(131,201,188,.14);
+  border-color: var(--accent);
+  color: var(--mint);
+  box-shadow: inset 0 0 24px
+    rgba(131,201,188,.06);
+}
+
+/* PUZZLE BOARD */
+
+.puzzle-board {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #10191f;
+  border-radius: 12px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  box-shadow: 0 20px 60px
+    rgba(0,0,0,.35);
+}
+
+.puzzle-piece {
+  position: absolute;
+  background-repeat: no-repeat;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.puzzle-piece.dragging {
+  z-index: 20;
+  cursor: grabbing;
+  filter: brightness(1.08);
+}
+
+.puzzle-piece.merged {
+  outline: none;
+}
+
+.puzzle-board.completed {
+  animation: completedGlow 1.5s
+    var(--ease);
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  margin-top: 24px;
+  border-radius: 24px;
+}
+
+.nav-item {
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 8px 14px;
+}
+
+.nav-item.active {
+  color: var(--mint);
+}
+
+/* ANIMATIONS */
+
+@keyframes screenIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes logoBloom {
+  from {
+    opacity: 0;
+    transform: rotate(0deg) scale(.6);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(45deg) scale(1);
+  }
+}
+
+@keyframes completedGlow {
+  0%,100% {
+    box-shadow: 0 0 0 transparent;
+  }
+  50% {
+    box-shadow: 0 0 40px
+      rgba(131,201,188,.45);
+  }
+}
+
+/* MOBILE OPTIMIZATION */
+
+@media (max-width: 380px) {
+  .screen {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .menu-card {
+    padding: 15px;
+  }
+
+  .hero {
+    min-height: 260px;
+  }
+
+  .country-grid,
+  .collection-grid {
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
