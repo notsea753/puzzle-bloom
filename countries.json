@@ -9,7 +9,7 @@
       "continent": "Europe & Asia",
       "collection": "Timeless Beauty",
       "description": "İki kıta, binlerce hikâye. Türkiye'nin eşsiz güzelliklerini parça parça keşfet.",
-      "cover": "assets/turkiye/cover.jpg",
+      "cover": "assets/turkiye/istanbul-night.jpg",
       "photos": [
         {
           "id": "tr-001",
@@ -17,7 +17,7 @@
           "location": "İstanbul, Türkiye",
           "theme": "night",
           "image": "assets/turkiye/istanbul-night.jpg",
-          "thumbnail": "assets/turkiye/istanbul-night-thumb.jpg",
+          "thumbnail": "assets/turkiye/istanbul-night.jpg",
           "description": "İki kıtanın arasında ışıklarla süslenen büyüleyici bir gece."
         },
         {
