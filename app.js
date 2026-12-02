@@ -838,3 +838,82 @@ window.addEventListener(
 );
 
 loadCountries();
+/* BLOOM - Original Photo Preview */
+
+(() => {
+  const board = document.getElementById('puzzle-board');
+  if (!board) return;
+
+  const button = document.createElement('button');
+
+  button.type = 'button';
+  button.className = 'icon-button';
+  button.setAttribute('aria-label', 'Orijinal fotoğraf');
+
+  button.style.cssText = `
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:18px auto;
+    width:52px;
+    height:52px;
+    border-radius:50%;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.22);
+    color:#eee;
+  `;
+
+  button.innerHTML = `
+    <svg width="24" height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5">
+      <rect x="3" y="3" width="18"
+        height="18" rx="4"/>
+      <circle cx="8" cy="8" r="1.5"/>
+      <path d="M3 17l5-5 4 4 4-6 5 7"/>
+    </svg>
+  `;
+
+  board.after(button);
+
+  const overlay = document.createElement('div');
+
+  overlay.style.cssText = `
+    position:fixed;
+    inset:0;
+    z-index:99999;
+    background:rgba(5,8,12,.97);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+    box-sizing:border-box;
+  `;
+
+  const image = document.createElement('img');
+
+  image.style.cssText = `
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    border-radius:12px;
+  `;
+
+  overlay.appendChild(image);
+  document.body.appendChild(overlay);
+
+  button.addEventListener('click', () => {
+    if (!activePhoto?.image) return;
+
+    image.src = activePhoto.image;
+    image.alt = activePhoto.location || '';
+    overlay.style.display = 'flex';
+  });
+
+  overlay.addEventListener('click', () => {
+    overlay.style.display = 'none';
+  });
+
+})();
