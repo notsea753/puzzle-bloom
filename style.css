@@ -735,3 +735,66 @@ body:has(#home:not([hidden])) #app {
   transform: translateY(4px) scale(.97);
   box-shadow: none !important;
 }
+/* BLOOM 2.0 - Animated Splash Screen */
+
+#splash {
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    #e8faff 0%,
+    #8bdfff 45%,
+    #36b5ed 100%
+  ) !important;
+}
+
+#splash > * {
+  visibility: hidden;
+}
+
+#splash::before {
+  content: "";
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: 88%;
+  max-width: 440px;
+  height: 280px;
+  background:
+    url('assets/bloom-logo.PNG')
+    center / contain no-repeat;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 12px 15px #2276aa44);
+  animation: bloomLogoEnter .9s
+    cubic-bezier(.18,.89,.32,1.28) both;
+}
+
+#splash::after {
+  content: "●  ●  ●";
+  position: absolute;
+  top: 72%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  font-size: 14px;
+  letter-spacing: 8px;
+  animation: bloomLoading 1s ease-in-out infinite;
+}
+
+@keyframes bloomLogoEnter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.65);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes bloomLoading {
+  0%, 100% {
+    opacity: .4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
