@@ -798,3 +798,123 @@ body:has(#home:not([hidden])) #app {
     opacity: 1;
   }
 }
+/* BLOOM 2.0 - Sunny Secondary Screens */
+
+body:has(:is(#atlas,#archive,#settings):not([hidden])) {
+  background: linear-gradient(
+    160deg,
+    #42bdf5 0%,
+    #a5e5ff 45%,
+    #edfaff 100%
+  ) !important;
+  color-scheme: light;
+}
+
+:is(#atlas,#archive,#settings) {
+  --text: #21436b;
+  --muted: #537b99;
+  --mint: #218ac4;
+  --accent: #218ac4;
+  --surface: #fff7e8;
+  --glass: #fff8eb;
+  --border: #ffffff;
+  color: #21436b !important;
+}
+
+:is(#atlas,#archive,#settings) .eyebrow,
+:is(#atlas,#archive,#settings) .editorial {
+  display: none !important;
+}
+
+:is(#atlas,#archive,#settings) .section-title {
+  color: #21436b !important;
+  font-family: var(--font);
+  font-size: 34px;
+  font-weight: 900;
+  text-align: center;
+  text-shadow: 0 2px 0 #ffffffaa;
+}
+
+:is(#atlas,#archive,#settings) .muted {
+  color: #537b99 !important;
+}
+
+:is(#atlas,#archive,#settings) .icon-button {
+  background: linear-gradient(
+    180deg, #fffdf7, #ffe6bf
+  ) !important;
+  color: #24466c !important;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow:
+    0 5px 0 #d2a66b,
+    0 9px 16px #21659c33;
+}
+
+:is(#atlas,#archive,#settings) .glass,
+#atlas button:not(.icon-button),
+#archive button:not(.icon-button) {
+  background: linear-gradient(
+    180deg, #fffdf7, #ffe8c5
+  ) !important;
+  color: #21436b !important;
+  border: 3px solid white;
+  border-radius: 24px;
+  box-shadow:
+    0 5px 0 #d2a66b,
+    0 10px 20px #21659c33;
+}
+
+#atlas img,
+#archive img {
+  border-radius: 18px;
+}
+
+#settings input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 48px;
+  height: 28px;
+  border-radius: 30px;
+  background: #aabac9;
+  position: relative;
+  vertical-align: middle;
+  transition: background .2s;
+  cursor: pointer;
+}
+
+#settings input[type="checkbox"]:checked {
+  background: #72c934;
+}
+
+#settings input[type="checkbox"]::before {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  top: 3px;
+  left: 3px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 2px 4px #0002;
+  transition: transform .2s;
+}
+
+#settings input[type="checkbox"]:checked::before {
+  transform: translateX(20px);
+}
+
+#settings .brand {
+  background:
+    url('assets/bloom-logo.PNG')
+    center / contain no-repeat;
+  min-height: 150px;
+}
+
+#settings .brand > * {
+  visibility: hidden;
+}
+
+:is(#atlas,#archive,#settings) button:active {
+  transform: translateY(3px) scale(.97);
+}
