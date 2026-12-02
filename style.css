@@ -560,5 +560,38 @@ h1, h2, h3 {
     animation-duration: .01ms !important;
     transition-duration: .01ms !important;
     scroll-behavior: auto !important;
+     
+     
   }
+}
+/* BLOOM - Portrait Game Design */
+
+#game #game-title,
+#game .topbar .eyebrow,
+#game > .editorial {
+  display: none !important;
+}
+
+#game .topbar {
+  margin-bottom: 8px !important;
+}
+
+#game #game-location {
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.8px;
+  color: #e6dfd2;
+  margin: 0 0 16px !important;
+}
+
+#game #puzzle-board {
+  margin: 0 auto !important;
+  max-width: 100%;
+  border-radius: 12px;
+  outline: 1px solid rgba(255,255,255,0.25);
+  box-shadow:
+    0 0 0 4px rgba(255,255,255,0.05),
+    0 12px 32px rgba(0,0,0,0.35);
 }
